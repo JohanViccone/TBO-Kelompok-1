@@ -1,0 +1,448 @@
+/* =====================================================================
+   style.css  —  Lexical Analyzer  ·  Modern Dark-Light Theme
+   =====================================================================
+   Colour palette
+   ─────────────
+   Background base  : #f5f7fa  (soft blue-grey)
+   Panel surface    : #ffffff  (white cards)
+   Primary accent   : #4f6ef7  (indigo-blue)
+   Primary dark     : #3a55d4  (hover / pressed)
+   Danger accent    : #e05252  (error / clear)
+   Danger dark      : #c03a3a  (hover)
+   Text primary     : #1e2235
+   Text secondary   : #6b7499
+   Border           : #dce1f0
+   Table alt row    : #f0f3fc
+   ===================================================================== */
+
+
+/* ─────────────────────────────────────────────────────────────────── */
+/*  Root / Scene                                                       */
+/* ─────────────────────────────────────────────────────────────────── */
+
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f5f7fa;
+}
+
+.root-pane {
+    -fx-background-color: #f5f7fa;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────── */
+/*  Title Banner                                                       */
+/* ─────────────────────────────────────────────────────────────────── */
+
+.title-bar {
+    -fx-background-color: linear-gradient(to right, #3a55d4, #4f6ef7, #6f8ffc);
+    -fx-padding: 18 24 18 24;
+    -fx-spacing: 4;
+    -fx-effect: dropshadow(gaussian, rgba(79,110,247,0.35), 10, 0, 0, 3);
+}
+
+.title-main {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 4, 0, 0, 1);
+}
+
+.title-sub {
+    -fx-text-fill: rgba(255,255,255,0.82);
+    -fx-font-size: 12px;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────── */
+/*  Center Pane                                                        */
+/* ─────────────────────────────────────────────────────────────────── */
+
+.center-pane {
+    -fx-padding: 0;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────── */
+/*  Section Boxes (card-style panels)                                 */
+/* ─────────────────────────────────────────────────────────────────── */
+
+.section-box {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-color: #dce1f0;
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+    -fx-padding: 14 16 14 16;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 8, 0, 0, 2);
+}
+
+.section-header {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3a55d4;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────── */
+/*  Code TextArea                                                      */
+/* ─────────────────────────────────────────────────────────────────── */
+
+.code-area {
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 13px;
+    -fx-text-fill: #1e2235;
+    -fx-background-color: #f8faff;
+    -fx-border-color: #c8d0e8;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-border-width: 1.5;
+    -fx-padding: 8;
+    -fx-control-inner-background: #f8faff;
+}
+
+.code-area:focused {
+    -fx-border-color: #4f6ef7;
+    -fx-effect: dropshadow(gaussian, rgba(79,110,247,0.20), 6, 0, 0, 0);
+}
+
+.code-area .scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.code-area .content {
+    -fx-background-color: #f8faff;
+}
+
+/* Prompt text colour */
+.code-area .prompt-text {
+    -fx-fill: #a0a8c0;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────── */
+/*  Buttons                                                            */
+/* ─────────────────────────────────────────────────────────────────── */
+
+/* Base for all app buttons */
+.btn-analyze,
+.btn-clear {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-background-radius: 22;
+    -fx-border-radius: 22;
+    -fx-padding: 8 22 8 22;
+    -fx-border-width: 0;
+}
+
+/* ── Analyze (primary) ─── */
+.btn-analyze {
+    -fx-background-color: #4f6ef7;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(79,110,247,0.40), 8, 0, 0, 2);
+}
+
+.btn-analyze:hover {
+    -fx-background-color: #3a55d4;
+    -fx-effect: dropshadow(gaussian, rgba(79,110,247,0.55), 10, 0, 0, 3);
+}
+
+.btn-analyze:pressed {
+    -fx-background-color: #2e45b0;
+    -fx-effect: none;
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+}
+
+/* ── Clear (danger) ─── */
+.btn-clear {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #e05252;
+    -fx-border-color: #e05252;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 22;
+}
+
+.btn-clear:hover {
+    -fx-background-color: #fdf0f0;
+    -fx-border-color: #c03a3a;
+    -fx-text-fill: #c03a3a;
+}
+
+.btn-clear:pressed {
+    -fx-background-color: #fce4e4;
+    -fx-scale-x: 0.97;
+    -fx-scale-y: 0.97;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────── */
+/*  Counter Label                                                      */
+/* ─────────────────────────────────────────────────────────────────── */
+
+.counter-label {
+    -fx-text-fill: #6b7499;
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────── */
+/*  TableView                                                          */
+/* ─────────────────────────────────────────────────────────────────── */
+
+.token-table {
+    -fx-background-color: transparent;
+    -fx-border-color: #dce1f0;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-table-cell-border-color: transparent;
+}
+
+/* Column headers */
+.token-table .column-header-background {
+    -fx-background-color: #edf0fb;
+    -fx-background-radius: 6 6 0 0;
+}
+
+.token-table .column-header,
+.token-table .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent transparent #c8d0e8 transparent;
+    -fx-border-width: 0 0 1.5 0;
+    -fx-size: 36px;
+}
+
+.token-table .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #3a55d4;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Data rows */
+.token-table .table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: transparent transparent #f0f3fc transparent;
+    -fx-border-width: 0 0 1 0;
+    -fx-cell-size: 34px;
+}
+
+/* Alternating row colour */
+.token-table .table-row-cell:even {
+    -fx-background-color: #f7f9fe;
+}
+
+.token-table .table-row-cell:hover {
+    -fx-background-color: #e8edfc;
+}
+
+.token-table .table-row-cell:selected {
+    -fx-background-color: #d0d9fa;
+}
+
+.token-table .table-row-cell:selected .table-cell {
+    -fx-text-fill: #1e2235;
+}
+
+/* Cells */
+.token-table .table-cell {
+    -fx-text-fill: #1e2235;
+    -fx-padding: 0 10 0 10;
+    -fx-font-size: 13px;
+}
+
+/* Error row — for UNKNOWN tokens */
+.error-row {
+    -fx-background-color: #fff0f0 !important;
+}
+
+.error-row:hover {
+    -fx-background-color: #fce4e4 !important;
+}
+
+.error-row .table-cell {
+    -fx-text-fill: #c03a3a;
+    -fx-font-weight: bold;
+}
+
+/* Scroll bars inside the table */
+.token-table .scroll-bar:vertical,
+.token-table .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.token-table .scroll-bar .thumb {
+    -fx-background-color: #c8d0e8;
+    -fx-background-radius: 4;
+}
+
+.token-table .scroll-bar .thumb:hover {
+    -fx-background-color: #4f6ef7;
+}
+
+/* Empty table placeholder label */
+.token-table .empty-table-default-label {
+    -fx-text-fill: #a0a8c0;
+    -fx-font-style: italic;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────── */
+/*  Status Bar                                                         */
+/* ─────────────────────────────────────────────────────────────────── */
+
+.status-bar {
+    -fx-background-color: #edf0fb;
+    -fx-border-color: #dce1f0 transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 8 20 8 20;
+    -fx-min-height: 36px;
+}
+
+/* Success / info status */
+.ok-status {
+    -fx-text-fill: #2e7d32;
+    -fx-font-size: 12.5px;
+}
+
+/* Error status */
+.error-status {
+    -fx-text-fill: #c03a3a;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────── */
+/*  ScrollBar (global — code area)                                    */
+/* ─────────────────────────────────────────────────────────────────── */
+
+.scroll-bar:vertical .thumb,
+.scroll-bar:horizontal .thumb {
+    -fx-background-color: #c8d0e8;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar:vertical .thumb:hover,
+.scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #4f6ef7;
+}
+
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 3;
+}
+
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────── */
+/*  TabPane  (result tabs)                                            */
+/* ─────────────────────────────────────────────────────────────────── */
+
+.result-tabs {
+    -fx-background-color: transparent;
+    -fx-tab-min-height: 36px;
+}
+
+.result-tabs .tab-header-area {
+    -fx-padding: 0 0 0 0;
+}
+
+.result-tabs .tab-header-background {
+    -fx-background-color: #edf0fb;
+    -fx-background-radius: 10 10 0 0;
+    -fx-border-color: #dce1f0;
+    -fx-border-width: 0 0 1.5 0;
+}
+
+.result-tabs .tab {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8 8 0 0;
+    -fx-padding: 6 20 6 20;
+    -fx-cursor: hand;
+}
+
+.result-tabs .tab:selected {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dce1f0 #dce1f0 transparent #dce1f0;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 8 8 0 0;
+}
+
+.result-tabs .tab .tab-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6b7499;
+}
+
+.result-tabs .tab:selected .tab-label {
+    -fx-text-fill: #3a55d4;
+}
+
+.result-tabs .tab-content-area {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #dce1f0;
+    -fx-border-width: 0 1.5 1.5 1.5;
+    -fx-border-radius: 0 0 10 10;
+}
+
+/* ─────────────────────────────────────────────────────────────────── */
+/*  Tab Content Box  (inner padding for each tab)                    */
+/* ─────────────────────────────────────────────────────────────────── */
+
+.tab-content-box {
+    -fx-padding: 12 14 12 14;
+    -fx-background-color: transparent;
+}
+
+/* ─────────────────────────────────────────────────────────────────── */
+/*  Symbol Table — DUPLICATE row highlight                           */
+/* ─────────────────────────────────────────────────────────────────── */
+
+.duplicate-row {
+    -fx-background-color: #fff8e8 !important;
+}
+
+.duplicate-row:hover {
+    -fx-background-color: #fef0c0 !important;
+}
+
+.duplicate-row .table-cell {
+    -fx-text-fill: #b45309;
+    -fx-font-weight: bold;
+}
+
+/* ─────────────────────────────────────────────────────────────────── */
+/*  Semantic Error Label  (below symbol table)                       */
+/* ─────────────────────────────────────────────────────────────────── */
+
+.semantic-error-label {
+    -fx-font-size: 12px;
+    -fx-padding: 6 10 6 10;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+
+.sem-error {
+    -fx-text-fill: #c03a3a;
+    -fx-background-color: #fff0f0;
+    -fx-border-color: #f5c6c6;
+    -fx-border-width: 1;
+    -fx-font-weight: bold;
+}
+
+.sem-ok {
+    -fx-text-fill: #2e7d32;
+    -fx-background-color: #f0faf0;
+    -fx-border-color: #b9dfba;
+    -fx-border-width: 1;
+}

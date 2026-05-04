@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<!--
+    main.fxml  (v2)
+    ───────────────
+    Layout
+    ┌─────────────────────────────────────────────────────┐
+    │  titleBar  (gradient banner)                        │
+    ├─────────────────────────────────────────────────────┤
+    │  inputSection  — TextArea + buttons                 │
+    ├─────────────────────────────────────────────────────┤
+    │  TabPane                                            │
+    │   ┌─ 🗂 Token List ──────────────────────────────┐  │
+    │   │  Lexeme | Token Type | Line | Col            │  │
+    │   └──────────────────────────────────────────────┘  │
+    │   ┌─ 📊 Symbol Table ────────────────────────────┐  │
+    │   │  Name | Type | Declared At | Usages | Status │  │
+    │   │  [semantic error label]                      │  │
+    │   └──────────────────────────────────────────────┘  │
+    ├─────────────────────────────────────────────────────┤
+    │  statusBar                                          │
+    └─────────────────────────────────────────────────────┘
+
+    Controller: controller.MainController
+-->
+<BorderPane
+    xmlns="http://javafx.com/javafx/17"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="controller.MainController"
+    styleClass="root-pane">
+
+    <!-- ═══════════════════════ TOP — title banner ══════════════════════ -->
+    <top>
+        <VBox styleClass="title-bar">
+            <Label text="⬡  Lexical Analyzer" styleClass="title-main"/>
+            <Label text="Mini Programming Language — Tokeniser + Symbol Table"
+                   styleClass="title-sub"/>
+        </VBox>
+    </top>
+
+    <!-- ═══════════════════ CENTER — input + tabs ═══════════════════════ -->
+    <center>
+        <VBox spacing="14" styleClass="center-pane">
+            <BorderPane.margin>
+                <Insets top="16" right="20" bottom="8" left="20"/>
+            </BorderPane.margin>
+
+            <!-- ── Input Section ──────────────────────────────────── -->
+            <VBox spacing="6" styleClass="section-box">
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Label text="📝  Source Code Input" styleClass="section-header"/>
+                </HBox>
+
+                <TextArea
+                    fx:id="inputArea"
+                    styleClass="code-area"
+                    promptText="// Enter your source code here…"
+                    prefHeight="185"
+                    wrapText="false"/>
+
+                <HBox spacing="12" alignment="CENTER_LEFT">
+                    <Button text="▶  Analyze"
+                            styleClass="btn-analyze"
+                            onAction="#handleAnalyze"
+                            defaultButton="true"
+                            minWidth="120"/>
+                    <Button text="✖  Clear"
+                            styleClass="btn-clear"
+                            onAction="#handleClear"
+                            minWidth="100"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="counterLabel" text="" styleClass="counter-label"/>
+                </HBox>
+            </VBox>
+
+            <!-- ── Results TabPane ────────────────────────────────── -->
+            <TabPane
+                styleClass="result-tabs"
+                tabClosingPolicy="UNAVAILABLE"
+                VBox.vgrow="ALWAYS">
+
+                <!-- ── Tab 1: Token List ──────────────────────── -->
+                <Tab text="🗂  Token List">
+                    <VBox spacing="6" styleClass="tab-content-box" VBox.vgrow="ALWAYS">
+                        <TableView
+                            fx:id="tokenTable"
+                            styleClass="token-table"
+                            VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colLexeme" text="Lexeme"
+                                             prefWidth="220" minWidth="100"/>
+                                <TableColumn fx:id="colType"   text="Token Type"
+                                             prefWidth="180" minWidth="100"/>
+                                <TableColumn fx:id="colLine"   text="Line"
+                                             prefWidth="70"  minWidth="50"
+                                             style="-fx-alignment: CENTER;"/>
+                                <TableColumn fx:id="colColumn" text="Col"
+                                             prefWidth="70"  minWidth="50"
+                                             style="-fx-alignment: CENTER;"/>
+                            </columns>
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                            </columnResizePolicy>
+                        </TableView>
+                    </VBox>
+                </Tab>
+
+                <!-- ── Tab 2: Symbol Table ────────────────────── -->
+                <Tab text="📊  Symbol Table">
+                    <VBox spacing="8" styleClass="tab-content-box" VBox.vgrow="ALWAYS">
+                        <TableView
+                            fx:id="symbolTable"
+                            styleClass="token-table"
+                            VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="colSymName"       text="Identifier"
+                                             prefWidth="160" minWidth="80"/>
+                                <TableColumn fx:id="colSymType"       text="Type"
+                                             prefWidth="100" minWidth="60"/>
+                                <TableColumn fx:id="colSymDeclaredAt" text="Declared At (line : col)"
+                                             prefWidth="180" minWidth="120"
+                                             style="-fx-alignment: CENTER;"/>
+                                <TableColumn fx:id="colSymUsages"     text="Usages"
+                                             prefWidth="80"  minWidth="60"
+                                             style="-fx-alignment: CENTER;"/>
+                                <TableColumn fx:id="colSymStatus"     text="Status"
+                                             prefWidth="130" minWidth="80"/>
+                            </columns>
+                            <columnResizePolicy>
+                                <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                            </columnResizePolicy>
+                        </TableView>
+
+                        <!-- Semantic error summary below the table -->
+                        <Label fx:id="semanticErrorLabel"
+                               text=""
+                               styleClass="semantic-error-label"
+                               wrapText="true"/>
+                    </VBox>
+                </Tab>
+
+            </TabPane>
+        </VBox>
+    </center>
+
+    <!-- ══════════════════════ BOTTOM — status bar ══════════════════════ -->
+    <bottom>
+        <HBox styleClass="status-bar" alignment="CENTER_LEFT">
+            <Label fx:id="statusLabel"
+                   text="Ready"
+                   styleClass="ok-status"
+                   wrapText="true"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
